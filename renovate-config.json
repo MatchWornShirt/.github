@@ -4,12 +4,52 @@
     "config:recommended",
     "helpers:pinGitHubActionDigests"
   ],
+  "timezone": "Europe/Amsterdam",
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "rebaseWhen": "conflicted",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null,
+    "schedule": ["at any time"]
+  },
   "packageRules": [
     {
-      "description": "Keep internal MWS actions and reusable workflows tag-pinned (org-controlled, semantic-release versioned)",
       "matchDepTypes": ["action"],
       "matchPackageNames": ["MatchWornShirt/**"],
       "pinDigests": false
+    },
+    {
+      "matchPackageNames": ["MatchWornShirt/**", "@matchwornshirt/**"],
+      "minimumReleaseAge": null
+    },
+    {
+      "matchManagers": ["github-actions", "pre-commit"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "CI tooling"
+    },
+    {
+      "matchManagers": ["terraform", "terragrunt"],
+      "matchDepTypes": ["provider", "required_provider"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "Terraform providers",
+      "additionalBranchPrefix": "{{#if packageFileDir}}{{packageFileDir}}/{{/if}}",
+      "commitMessageSuffix": "{{#if packageFileDir}}in {{packageFileDir}}{{/if}}"
+    },
+    {
+      "matchManagers": ["dockerfile", "docker-compose", "devcontainer", "nvm", "nodenv", "asdf", "mise", "pyenv"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "runtime",
+      "additionalBranchPrefix": "{{#if packageFileDir}}{{packageFileDir}}/{{/if}}",
+      "commitMessageSuffix": "{{#if packageFileDir}}in {{packageFileDir}}{{/if}}"
+    },
+    {
+      "matchManagers": ["npm", "gomod", "pip_requirements", "pip-compile", "pep621", "poetry", "nuget", "bundler", "composer", "cargo"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "app dependencies",
+      "additionalBranchPrefix": "{{#if packageFileDir}}{{packageFileDir}}/{{/if}}",
+      "commitMessageSuffix": "{{#if packageFileDir}}in {{packageFileDir}}{{/if}}"
     }
   ]
 }
