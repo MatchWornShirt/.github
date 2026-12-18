@@ -9,11 +9,7 @@
     },
     {
       "matchUpdateTypes": ["minor"],
-      "matchCurrentVersion": "/^v?0\\./",
-      "automerge": false
-    },
-    {
-      "matchUpdateTypes": ["major"],
+      "matchCurrentVersion": "/^[\\^~=<>v ]*0\\./",
       "automerge": false
     }
   ]
