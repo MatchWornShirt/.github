@@ -12,7 +12,8 @@
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "minimumReleaseAge": null,
-    "schedule": ["at any time"]
+    "schedule": ["at any time"],
+    "vulnerabilityFixStrategy": "highest"
   },
   "packageRules": [
     {
