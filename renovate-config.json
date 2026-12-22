@@ -11,9 +11,17 @@
   "rebaseWhen": "conflicted",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
-    "minimumReleaseAge": null,
+    "minimumReleaseAge": "7 days",
     "schedule": ["at any time"],
-    "vulnerabilityFixStrategy": "highest"
+    "vulnerabilityFixStrategy": "highest",
+    "packageRules": [
+      {
+        "matchJsonata": ["isVulnerabilityAlert = true and $uppercase(vulnerabilitySeverity) = 'CRITICAL'"],
+        "force": {
+          "minimumReleaseAge": "1 day"
+        }
+      }
+    ]
   },
   "packageRules": [
     {
