@@ -11,7 +11,7 @@
   "rebaseWhen": "conflicted",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
-    "minimumReleaseAge": null,
+    "minimumReleaseAge": "3 days",
     "schedule": ["at any time"],
     "vulnerabilityFixStrategy": "highest"
   },
