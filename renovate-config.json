@@ -45,7 +45,7 @@
       "commitMessageSuffix": "{{#if packageFileDir}}in {{packageFileDir}}{{/if}}"
     },
     {
-      "matchManagers": ["npm", "gomod", "pip_requirements", "pip-compile", "pep621", "poetry", "nuget", "bundler", "composer", "cargo"],
+      "matchManagers": ["npm", "bun", "gomod", "pip_requirements", "pip-compile", "pep621", "poetry", "nuget", "bundler", "composer", "cargo"],
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "groupName": "app dependencies",
       "additionalBranchPrefix": "{{#if packageFileDir}}{{packageFileDir}}/{{/if}}",
