@@ -10,16 +10,58 @@
   "internalChecksFilter": "strict",
   "rebaseWhen": "conflicted",
   "osvVulnerabilityAlerts": true,
+  "prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{replace '<details>\\s*<summary>More information</summary>[\\s\\S]*?This data is provided by [^\\n]*\\s*</details>' '' notes}}}{{{changelogs}}}{{{configDescription}}}{{{controls}}}{{{footer}}}",
   "vulnerabilityAlerts": {
     "minimumReleaseAge": "7 days",
     "schedule": ["at any time"],
     "vulnerabilityFixStrategy": "highest",
-    "prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{replace '<details>\\s*<summary>More information</summary>[\\s\\S]*?This data is provided by [^\\n]*\\s*</details>' '' notes}}}{{{changelogs}}}{{{configDescription}}}{{{controls}}}{{{footer}}}",
     "packageRules": [
       {
         "matchJsonata": ["isVulnerabilityAlert = true and $uppercase(vulnerabilitySeverity) = 'CRITICAL'"],
         "force": {
           "minimumReleaseAge": "1 day"
+        }
+      },
+      {
+        "matchPackageNames": ["@tiptap/**"],
+        "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+        "force": {
+          "groupName": "tiptap",
+          "groupSlug": "tiptap",
+          "commitMessageSuffix": "{{#if packageFileDir}}in {{packageFileDir}}{{/if}} [SECURITY]"
+        }
+      },
+      {
+        "matchPackageNames": ["vitest", "@vitest/**"],
+        "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+        "force": {
+          "groupName": "vitest",
+          "groupSlug": "vitest",
+          "commitMessageSuffix": "{{#if packageFileDir}}in {{packageFileDir}}{{/if}} [SECURITY]"
+        }
+      },
+      {
+        "matchPackageNames": ["Aspire.**"],
+        "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+        "force": {
+          "groupName": "Aspire",
+          "groupSlug": "aspire"
+        }
+      },
+      {
+        "matchPackageNames": ["Microsoft.AspNetCore.**", "Microsoft.EntityFrameworkCore**", "Microsoft.Extensions.**", "!Microsoft.AspNetCore.Authentication.**", "!Microsoft.AspNetCore.Identity.**", "!Microsoft.Extensions.Identity.**"],
+        "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+        "force": {
+          "groupName": ".NET",
+          "groupSlug": "dotnet"
+        }
+      },
+      {
+        "matchPackageNames": ["Microsoft.AspNetCore.Authentication.**", "Microsoft.AspNetCore.Identity.**", "Microsoft.Extensions.Identity.**"],
+        "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+        "force": {
+          "groupName": ".NET auth",
+          "groupSlug": "dotnet-auth"
         }
       }
     ]
@@ -60,6 +102,47 @@
       "groupName": "app dependencies",
       "additionalBranchPrefix": "{{#if packageFileDir}}{{packageFileDir}}/{{/if}}",
       "commitMessageSuffix": "{{#if packageFileDir}}in {{packageFileDir}}{{/if}}"
+    },
+    {
+      "matchPackageNames": ["@tiptap/**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "tiptap",
+      "groupSlug": "tiptap",
+      "schedule": ["at any time"]
+    },
+    {
+      "matchPackageNames": ["vitest", "@vitest/**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "vitest",
+      "groupSlug": "vitest",
+      "schedule": ["at any time"]
+    },
+    {
+      "matchPackageNames": ["Aspire.**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": "Aspire",
+      "groupSlug": "aspire",
+      "schedule": ["at any time"],
+      "additionalBranchPrefix": "",
+      "commitMessageSuffix": ""
+    },
+    {
+      "matchPackageNames": ["Microsoft.AspNetCore.**", "Microsoft.EntityFrameworkCore**", "Microsoft.Extensions.**", "!Microsoft.AspNetCore.Authentication.**", "!Microsoft.AspNetCore.Identity.**", "!Microsoft.Extensions.Identity.**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": ".NET",
+      "groupSlug": "dotnet",
+      "schedule": ["at any time"],
+      "additionalBranchPrefix": "",
+      "commitMessageSuffix": ""
+    },
+    {
+      "matchPackageNames": ["Microsoft.AspNetCore.Authentication.**", "Microsoft.AspNetCore.Identity.**", "Microsoft.Extensions.Identity.**"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": ".NET auth",
+      "groupSlug": "dotnet-auth",
+      "schedule": ["at any time"],
+      "additionalBranchPrefix": "",
+      "commitMessageSuffix": ""
     }
   ]
 }
