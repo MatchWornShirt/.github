@@ -14,6 +14,7 @@
     "minimumReleaseAge": "7 days",
     "schedule": ["at any time"],
     "vulnerabilityFixStrategy": "highest",
+    "prBodyTemplate": "{{{header}}}{{{table}}}{{{warnings}}}{{{replace '<details>\\s*<summary>More information</summary>[\\s\\S]*?This data is provided by [^\\n]*\\s*</details>' '' notes}}}{{{changelogs}}}{{{configDescription}}}{{{controls}}}{{{footer}}}",
     "packageRules": [
       {
         "matchJsonata": ["isVulnerabilityAlert = true and $uppercase(vulnerabilitySeverity) = 'CRITICAL'"],
