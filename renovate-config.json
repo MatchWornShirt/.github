@@ -68,6 +68,11 @@
   },
   "packageRules": [
     {
+      "description": "Majors and replacements wait for a tick on the Dependency Dashboard. Security updates ignore this and still open by themselves.",
+      "matchUpdateTypes": ["major", "replacement"],
+      "dependencyDashboardApproval": true
+    },
+    {
       "matchDepTypes": ["action"],
       "matchPackageNames": ["MatchWornShirt/**"],
       "pinDigests": false
